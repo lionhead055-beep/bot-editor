@@ -17,10 +17,10 @@ const app = express();
 const PORT = process.env.PORT || 3001;
 
 // Bot constants
-const CLIENT_ID = process.env.CLIENT_ID || '1429252137845653618';
-const CLIENT_SECRET = process.env.CLIENT_SECRET || 'USgaNAj6JQuT3J8c_8fZt_1MuGdrLia5'; // Set in env
-const BOT_TOKEN = process.env.BOT_TOKEN || 'MTQyOTI1MjEzNzg0NTY1MzYxOA.GSMILH.yPgNrQwvcD3DBxIgS32rF9jaLUSFjdrYMxbruc';
-const GUILD_ID = process.env.GUILD_ID || '1442273909289521245';
+const CLIENT_ID = process.env.CLIENT_ID;
+const CLIENT_SECRET = process.env.CLIENT_SECRET;
+const BOT_TOKEN = process.env.BOT_TOKEN;
+const GUILD_ID = process.env.GUILD_ID;
 const REDIRECT_URI = process.env.REDIRECT_URI || `http://localhost:3001/auth/discord/callback`;
 
 app.set('view engine', 'ejs');
