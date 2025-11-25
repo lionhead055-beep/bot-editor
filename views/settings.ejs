@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Server Settings</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: linear-gradient(135deg, #2c2c2c 0%, #1a1a1a 100%);
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .navbar {
+            background: linear-gradient(135deg, #404040 0%, #2c2c2c 100%);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.5), 0 0 20px rgba(255,255,255,0.1);
+            border-bottom: 1px solid #555;
+        }
+        .navbar h1 {
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+        .navbar .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .navbar img {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+        .settings-section {
+            background: linear-gradient(135deg, #333333 0%, #1a1a1a 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5), 0 0 20px rgba(255,255,255,0.1);
+            margin-bottom: 2rem;
+            border: 1px solid #555;
+            animation: slideIn 0.6s ease-out;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .settings-section h2 {
+            color: #ffffff;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #777;
+            padding-bottom: 0.5rem;
+            text-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #ffffff;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            background: linear-gradient(135deg, #404040 0%, #2c2c2c 100%);
+            border: 1px solid #555;
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #777;
+            box-shadow: 0 0 20px rgba(255,255,255,0.2), 0 2px 15px rgba(0,0,0,0.4);
+            transform: scale(1.02);
+        }
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .checkbox-group input[type="checkbox"] {
+            width: auto;
+        }
+        .buttons {
+            margin-top: 2rem;
+            display: flex;
+            gap: 10px;
+        }
+        .btn {
+            background: linear-gradient(135deg, #555555 0%, #333333 100%);
+            color: #ffffff;
+            border: 1px solid #777;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            text-shadow: 0 0 5px rgba(255,255,255,0.5);
+        }
+        .btn:hover {
+            background: linear-gradient(135deg, #666666 0%, #444444 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5), 0 0 20px rgba(255,255,255,0.2);
+        }
+        .btn-secondary {
+            background: linear-gradient(135deg, #404040 0%, #2c2c2c 100%);
+            color: #ffffff;
+        }
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, #505050 0%, #3c3c3c 100%);
+        }
+        .success {
+            color: #00ff00;
+            margin-top: 1rem;
+        }
+        .error {
+            color: #ff4757;
+            margin-top: 1rem;
+        }
+
+        /* Tab Styles */
+        .tabs {
+            display: flex;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #555;
+        }
+        .tab-btn {
+            background: linear-gradient(135deg, #333333 0%, #1a1a1a 100%);
+            border: 1px solid #555;
+            color: #cccccc;
+            padding: 12px 24px;
+            cursor: pointer;
+            border-bottom: none;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            margin-right: 5px;
+        }
+        .tab-btn:hover {
+            background: linear-gradient(135deg, #444444 0%, #2c2c2c 100%);
+            color: #ffffff;
+        }
+        .tab-btn.active {
+            background: linear-gradient(135deg, #555555 0%, #333333 100%);
+            color: #ffffff;
+            border-color: #777;
+            box-shadow: 0 0 20px rgba(255,255,255,0.2);
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+            animation: fadeInTab 0.3s ease-in;
+        }
+        @keyframes fadeInTab {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <h1>Bot Settings</h1>
+        <div class="user-info">
+            <img src="https://cdn.discordapp.com/avatars/<%= user.id %>/<%= user.avatar %>.png" alt="Avatar">
+            <span><%= user.username %></span>
+        </div>
+    </nav>
+
+    <div class="container">
+        <% channels = channels || []; %>
+        <% settings = settings || {}; %>
+        <% user = user || {}; %>
+        <% if (typeof saved !== 'undefined' && saved) { %>
+            <div class="success">Settings saved successfully!</div>
+        <% } %>
+        <% if (typeof error !== 'undefined' && error) { %>
+            <div class="error">Error saving settings. Please try again.</div>
+        <% } %>
+
+        <!-- Tab Navigation -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showTab('general')">📝 General</button>
+            <button class="tab-btn" onclick="showTab('logs')">📋 Logs</button>
+            <button class="tab-btn" onclick="showTab('tickets')">🎫 Tickets</button>
+            <button class="tab-btn" onclick="showTab('roles')">👥 Roles</button>
+        </div>
+
+        <form method="POST" action="/save-settings">
+            <!-- General Settings Tab -->
+            <div id="general" class="tab-content active">
+                <div class="settings-section">
+                    <h2>📝 General Settings</h2>
+                    <div class="form-group">
+                        <label for="prefix">Bot Prefix</label>
+                        <input type="text" id="prefix" name="prefix" value="<%= settings.prefix || '?' %>" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="checkbox-group">
+                            <input type="checkbox" id="automod" name="automod" <%= settings.automod ? 'checked' : '' %>>
+                            Enable Automoderation
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Log Channels Tab -->
+            <div id="logs" class="tab-content">
+                <div class="settings-section">
+                    <h2>📋 Log Channels</h2>
+                    <div class="form-group">
+                        <label for="log_warn">Warning Log Channel</label>
+                        <select id="log_warn" name="log_warn">
+                            <option value="">Select Channel</option>
+                            <% if (channels && channels.length > 0) { %>
+                                <% channels.filter(ch => ch.type === 0).forEach(channel => { %>
+                                    <option value="<%= channel.id %>" <%= settings.logChannels?.warn === channel.id ? 'selected' : '' %>><%= channel.name %></option>
+                                <% }); %>
+                            <% } else { %>
+                                <option value="" disabled>Loading channels...</option>
+                            <% } %>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="log_mute">Mute Log Channel</label>
+                        <select id="log_mute" name="log_mute">
+                            <option value="">Select Channel</option>
+                            <% if (channels && channels.length > 0) { %>
+                                <% channels.filter(ch => ch.type === 0).forEach(channel => { %>
+                                    <option value="<%= channel.id %>" <%= settings.logChannels?.mute === channel.id ? 'selected' : '' %>><%= channel.name %></option>
+                                <% }); %>
+                            <% } else { %>
+                                <option value="" disabled>Loading channels...</option>
+                            <% } %>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="log_ban">Ban Log Channel</label>
+                        <select id="log_ban" name="log_ban">
+                            <option value="">Select Channel</option>
+                            <% if (channels && channels.length > 0) { %>
+                                <% channels.filter(ch => ch.type === 0).forEach(channel => { %>
+                                    <option value="<%= channel.id %>" <%= settings.logChannels?.ban === channel.id ? 'selected' : '' %>><%= channel.name %></option>
+                                <% }); %>
+                            <% } else { %>
+                                <option value="" disabled>Loading channels...</option>
+                            <% } %>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ticket System Tab -->
+            <div id="tickets" class="tab-content">
+                <div class="settings-section">
+                    <h2>🎫 Ticket System</h2>
+                    <div class="form-group">
+                        <label for="ticket_category">Ticket Category</label>
+                        <select id="ticket_category" name="ticket_category">
+                            <option value="">Select Category</option>
+                            <% if (channels && channels.length > 0) { %>
+                                <% channels.filter(ch => ch.type === 4).forEach(channel => { %>
+                                    <option value="<%= channel.id %>" <%= settings.ticketCategory === channel.id ? 'selected' : '' %>><%= channel.name %></option>
+                                <% }); %>
+                            <% } else { %>
+                                <option value="" disabled>Loading categories...</option>
+                            <% } %>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="middleman_category">Middleman Category</label>
+                        <select id="middleman_category" name="middleman_category">
+                            <option value="">Select Category</option>
+                            <% if (channels && channels.length > 0) { %>
+                                <% channels.filter(ch => ch.type === 4).forEach(channel => { %>
+                                    <option value="<%= channel.id %>" <%= settings.middlemanCategory === channel.id ? 'selected' : '' %>><%= channel.name %></option>
+                                <% }); %>
+                            <% } else { %>
+                                <option value="" disabled>Loading categories...</option>
+                            <% } %>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Role Configuration Tab -->
+            <div id="roles" class="tab-content">
+                <div class="settings-section">
+                    <h2>👥 Role Configuration</h2>
+                    <h3>Ticket Roles (comma-separated IDs)</h3>
+                    <div class="form-group">
+                        <label for="ticket_general">General Support Roles</label>
+                        <input type="text" id="ticket_general" name="ticket_general" value="<%= settings.ticketRoles?.general?.join(', ') || '' %>" placeholder="Role IDs">
+                    </div>
+                    <div class="form-group">
+                        <label for="ticket_report">Report Roles</label>
+                        <input type="text" id="ticket_report" name="ticket_report" value="<%= settings.ticketRoles?.report?.join(', ') || '' %>" placeholder="Role IDs">
+                    </div>
+                    <div class="form-group">
+                        <label for="ticket_partner">Partner Roles</label>
+                        <input type="text" id="ticket_partner" name="ticket_partner" value="<%= settings.ticketRoles?.partner?.join(', ') || '' %>" placeholder="Role IDs">
+                    </div>
+                    <div class="form-group">
+                        <label for="ticket_sponsor">Sponsor Roles</label>
+                        <input type="text" id="ticket_sponsor" name="ticket_sponsor" value="<%= settings.ticketRoles?.sponsor_giveaway?.join(', ') || '' %>" placeholder="Role IDs">
+                    </div>
+
+                    <h3>Middleman Roles</h3>
+                    <div class="form-group">
+                        <label for="mm_under50">Under 50M Roles</label>
+                        <input type="text" id="mm_under50" name="mm_under50" value="<%= settings.middlemanRoles?.under50m?.join(', ') || '' %>" placeholder="Role IDs">
+                    </div>
+                    <div class="form-group">
+                        <label for="mm_50to500">50M-500M Roles</label>
+                        <input type="text" id="mm_50to500" name="mm_50to500" value="<%= settings.middlemanRoles?.['50m-500m']?.join(', ') || '' %>" placeholder="Role IDs">
+                    </div>
+                    <div class="form-group">
+                        <label for="mm_over500">500M+ Roles</label>
+                        <input type="text" id="mm_over500" name="mm_over500" value="<%= settings.middlemanRoles?.['500m+']?.join(', ') || '' %>" placeholder="Role IDs">
+                    </div>
+                </div>
+            </div>
+
+            <div class="buttons">
+                <button type="submit" class="btn">💾 Save Settings</button>
+                <a href="/" class="btn btn-secondary">🏠 Back to Dashboard</a>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        function showTab(tabName) {
+            // Hide all tab contents
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => content.classList.remove('active'));
+
+            // Remove active class from all tab buttons
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            tabButtons.forEach(button => button.classList.remove('active'));
+
+            // Show selected tab content
+            document.getElementById(tabName).classList.add('active');
+
+            // Add active class to clicked button
+            event.target.classList.add('active');
+        }
+
+        // Set initial active tab
+        document.addEventListener('DOMContentLoaded', function() {
+            const firstTab = document.querySelector('.tab-btn');
+            if (firstTab) {
+                firstTab.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>

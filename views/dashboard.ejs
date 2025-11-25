@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bot Editor - Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: linear-gradient(135deg, #2c2c2c 0%, #1a1a1a 100%);
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .navbar {
+            background: linear-gradient(135deg, #404040 0%, #2c2c2c 100%);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.5), 0 0 20px rgba(255,255,255,0.1);
+            border-bottom: 1px solid #555;
+        }
+        .navbar h1 {
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+        .navbar .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .navbar img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .stat-card {
+            background: linear-gradient(135deg, #404040 0%, #2c2c2c 100%);
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5), 0 0 20px rgba(255,255,255,0.1);
+            text-align: center;
+            border: 1px solid #555;
+            transition: all 0.3s ease;
+            animation: slideUp 0.6s ease-out;
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.6), 0 0 30px rgba(255,255,255,0.2);
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .stat-card h3 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+        .stat-card p {
+            opacity: 0.8;
+            color: #cccccc;
+        }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        .menu-card {
+            background: linear-gradient(135deg, #333333 0%, #1a1a1a 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5), 0 0 20px rgba(255,255,255,0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: #ffffff;
+            border: 1px solid #555;
+            animation: fadeInUp 0.8s ease-out;
+        }
+        .menu-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.7), 0 0 40px rgba(255,255,255,0.2);
+            border-color: #777;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .menu-card h3 {
+            color: #ffffff;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 15px rgba(255,255,255,0.5);
+            font-size: 1.4rem;
+        }
+        .menu-card p {
+            opacity: 0.8;
+            color: #cccccc;
+        }
+        .logout-btn {
+            background: #ff4757;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .logout-btn:hover {
+            background: #ff3742;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <h1>Bot Editor Dashboard</h1>
+        <div class="user-info">
+            <img src="https://cdn.discordapp.com/avatars/<%= user.id %>/<%= user.avatar %>.png" alt="Avatar">
+            <span><%= user.username %></span>
+            <a href="/logout" class="logout-btn">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>1</h3>
+                <p>Servers</p>
+            </div>
+            <div class="stat-card">
+                <h3>100+</h3>
+                <p>Commands</p>
+            </div>
+            <div class="stat-card">
+                <h3>24/7</h3>
+                <p>Uptime</p>
+            </div>
+            <div class="stat-card">
+                <h3>v1.0</h3>
+                <p>Version</p>
+            </div>
+        </div>
+
+        <div class="menu-grid">
+            <a href="/settings" class="menu-card">
+                <h3>⚙️ Server Settings</h3>
+                <p>Configure channels, roles, and bot behavior</p>
+            </a>
+            <a href="/logs" class="menu-card">
+                <h3>📋 View Logs</h3>
+                <p>Check recent bot actions and events</p>
+            </a>
+            <div class="menu-card">
+                <h3>📊 Statistics</h3>
+                <p>View server stats and bot usage</p>
+            </div>
+            <div class="menu-card">
+                <h3>🎫 Ticket Management</h3>
+                <p>Manage active tickets and settings</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
